@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mozart Investigate Pro: study notes</title>
+<style>
+:root{--bg:#f6f8f8;--card:#fff;--ink:#1c2b2e;--mute:#5a6b6f;--line:#d8e0e1;--acc:#0b6b6b;--soft:#e2f0ef;--warn:#9a5b00;--warnbg:#fff4df;--ok:#1b7040;--bad:#b3322b}
+@media(prefers-color-scheme:dark){:root{--bg:#11191b;--card:#192427;--ink:#e4ecec;--mute:#9db0b3;--line:#304044;--acc:#6cc9c3;--soft:#1d3a3a;--warn:#f0bd6a;--warnbg:#33290f;--ok:#74cf98;--bad:#f2928b}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+main,header{max-width:960px;margin:auto;padding:0 20px}
+header{padding-top:40px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 8px}
+h2{font-size:1.45rem;margin:52px 0 10px}
+h3{font-size:1.08rem;margin:26px 0 6px}
+p{margin:8px 0;max-width:72ch}
+li{margin:4px 0;max-width:72ch}
+.mute{color:var(--mute)}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);margin-top:20px}
+nav div{max-width:960px;margin:auto;padding:10px 20px;display:flex;gap:18px;overflow-x:auto;white-space:nowrap}
+a{color:var(--acc)}
+nav a{text-decoration:none;font-weight:600;font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px}
+.note{background:var(--warnbg);border-radius:8px;padding:12px 18px;margin:16px 0}
+.note b:first-child{color:var(--warn)}
+.tw{overflow-x:auto;margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:9px 14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{color:var(--mute);font-weight:600}
+button,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 14px}
+button{cursor:pointer}
+button:hover{border-color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.flow{display:grid;grid-template-columns:290px 1fr;gap:16px;align-items:start}
+.flow ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.flow li{margin:0}
+.flow li button{width:100%;text-align:left;padding:7px 12px}
+.flow button[aria-pressed=true]{background:var(--soft);border-color:var(--acc);font-weight:600}
+#stage{position:sticky;top:64px}
+#stage h3{margin-top:0;font-size:1.25rem}
+.go{margin:6px 6px 0 0}
+.bands{display:flex;margin:12px 0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card);text-align:center;font-size:.92rem}
+.bands div{padding:10px 4px;border-right:1px solid var(--line)}
+.bands div:last-child{border:0}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+label{display:grid;gap:4px;font-size:.9rem;font-weight:600}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+#flip{width:100%;min-height:150px;font-size:1.2rem;padding:20px;margin-bottom:12px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:16px 0;min-width:0}
+fieldset:first-child{border:0;padding-top:0}
+legend{font-weight:600;float:left;width:100%;margin-bottom:8px}
+.opts{clear:both;display:grid;gap:6px}
+.opts button{text-align:left}
+.opts .right{border-color:var(--ok);color:var(--ok);font-weight:600}
+.opts .wrong{border-color:var(--bad);color:var(--bad)}
+footer{max-width:960px;margin:48px auto 0;padding:16px 20px 40px;color:var(--mute);font-size:.9rem}
+@media(max-width:700px){.flow{grid-template-columns:1fr}#stage{position:static}h1{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<header>
+<h1>Mozart Investigate Pro: study notes</h1>
+<p>Investigate Pro handles a suspicious insurance claim from the moment someone raises it until a decision is taken. Insurers call this work <b>FWA</b>: fraud, waste and abuse.</p>
+<p class="mute">Condensed from the 25-page guide "Using Mozart Investigate Pro". People and companies in the examples are invented.</p>
+</header>
+<nav aria-label="Sections"><div>
+<a href="#flow">Case flow</a><a href="#roles">Roles</a><a href="#pages">Pages</a><a href="#ai">AI score</a><a href="#forms">Forms</a><a href="#decision">Decision</a><a href="#traps">Watch out</a><a href="#messages">Messages</a><a href="#cards">Flashcards</a><a href="#quiz">Quiz</a>
+</div></nav>
+<main>
+
+<section id="flow">
+<h2>How a case moves</h2>
+<p>A case is always at one stage, held by one role. That role picks an <b>action</b>, and the action moves the case on. Select a stage, or follow the action buttons to walk a case through.</p>
+<div class="flow"><ol id="stages"></ol><div class="card" id="stage" aria-live="polite"></div></div>
+<h3>Case statuses</h3>
+<div class="tw"><table>
+<tr><th>Status</th><th>Meaning</th><th>Who acts next</th></tr>
+<tr><td><b>To-Do</b></td><td>Waiting for the person holding the case</td><td>The holder</td></tr>
+<tr><td><b>In Progress</b></td><td>Being worked on; shown at Payment Processing</td><td>Not specified</td></tr>
+<tr><td><b>Completed</b></td><td>Finished, for example at Fraud Case Closed</td><td>Nobody</td></tr>
+<tr><td><b>Closed</b></td><td>The case is closed</td><td>Nobody</td></tr>
+</table></div>
+</section>
+
+<section id="roles">
+<h2>Who does what</h2>
+<p>Every user has one role. It decides which pages, cases, editable sections and actions they get.</p>
+<div class="tw"><table>
+<tr><th>Role</th><th>Example</th><th>Job</th></tr>
+<tr><td><b>Customer</b></td><td>Kiran</td><td>Raises the request and follows it. No actions after sending.</td></tr>
+<tr><td><b>Central FWA Team</b></td><td>Meenal</td><td>First review: Assign Case or Reject. Can read every case.</td></tr>
+<tr><td><b>State wise FWA Manager</b></td><td>Rakesh</td><td>Passes cases to the vendor team. At the end, rates the investigation and approves or rejects.</td></tr>
+<tr><td><b>Central Vendor Team</b></td><td>Farah</td><td>Sends cases to the field, then checks reports: rework or forward.</td></tr>
+<tr><td><b>Field Investigator</b></td><td>Anil, Sneha</td><td>Answers the questionnaire, uploads evidence and submits the report.</td></tr>
+<tr><td><b>Viewer</b></td><td>None given</td><td>Reads cases only.</td></tr>
+</table></div>
+<h3>Three kinds of Field Investigator</h3>
+<ul>
+<li><b>Independent investigator:</b> works alone and receives cases directly.</li>
+<li><b>Firm administrator</b> (Anil): sees all the firm's cases and dispatches them. Can also investigate.</li>
+<li><b>Field user</b> (Sneha): sees only the cases dispatched to them.</li>
+</ul>
+<p><b>System</b> and <b>RuleEngineFraud</b> in a case's history are not people. They mark things the product did by itself.</p>
+</section>
+
+<section id="pages">
+<h2>The pages</h2>
+<p>Choose <b>Mozart Investigate Pro</b> on the platform page, then sign in with a password or OTP. Customers land on the request page; everyone else lands on the Dashboard.</p>
+<div class="tw"><table>
+<tr><th>Page</th><th>Used for</th><th>Remember</th></tr>
+<tr><td><b>Dashboard</b></td><td>KPIs and AI suggestions, by week, month or year</td><td>Add KPIs with Customise. Customer and Viewer dashboards start empty.</td></tr>
+<tr><td><b>My Cases</b></td><td>Cases you hold right now</td><td>A Customer sees the requests they raised; a firm administrator sees all the firm's cases.</td></tr>
+<tr><td><b>Team Cases</b></td><td>Cases you handled before or handed on</td><td>Not available to Customers.</td></tr>
+<tr><td><b>Vendor Portal</b></td><td>Firm workload, dispatch, ageing and SLA</td><td>Field Investigators only. SLA is On track, Due soon or Breached.</td></tr>
+<tr><td><b>Documents</b></td><td>Product documents, including the guide</td><td>Last sidebar entry for every role.</td></tr>
+<tr><td><b>Request page</b></td><td>Personal Details, Case Details, Submit</td><td>No sidebar entry. Sign out and in again to raise a second request.</td></tr>
+<tr><td><b>Case page</b></td><td>All work on a case</td><td>Open it with the eye icon in a case list.</td></tr>
+</table></div>
+<h3>Case page: who can edit and see each section</h3>
+<div class="tw"><table>
+<tr><th>Section</th><th>Edited by</th><th>Visible to</th></tr>
+<tr><td><b>AI Risk Assessment</b></td><td>Nobody; it is a result</td><td>The two FWA roles, Vendor Team and Field Investigator</td></tr>
+<tr><td><b>Personal and Case Details</b></td><td>Nobody after the request is sent</td><td>The same four roles, plus the Viewer</td></tr>
+<tr><td><b>Questionnaire, Documents</b></td><td>Field Investigator, during investigation or rework</td><td>Internal roles, once a report exists</td></tr>
+<tr><td><b>Rating</b></td><td>State wise FWA Manager, at State Fraud Decision</td><td>Everyone, at Payment Processing and Fraud Case Closed</td></tr>
+</table></div>
+<p>The right panel has an <b>Activity</b> tab (history, newest first) and a <b>Documents</b> tab. <b>Download Report</b> appears only at Payment Processing.</p>
+</section>
+
+<section id="ai">
+<h2>The AI risk score</h2>
+<p>ClaimIQ reads the submitted report and documents and scores the case from 0 to 100, usually about two minutes after submission.</p>
+<div class="bands"><div style="flex:30"><b>Low</b><br>below 30</div><div style="flex:40"><b>Medium</b><br>30 to 69</div><div style="flex:30"><b>High</b><br>70 and above</div></div>
+<ul>
+<li><b>It is advice only.</b> It never approves or rejects a case, and you can act before it arrives.</li>
+<li>Nothing is scored before the investigator submits a report.</li>
+<li>After rework, the old score stays until the new one replaces it.</li>
+<li>If scoring fails, the product retries up to three times, 15 minutes apart. Actions still work.</li>
+</ul>
+</section>
+
+<section id="forms">
+<h2>Form fields worth knowing</h2>
+<div class="tw"><table>
+<tr><th>Request field</th><th>Rule</th></tr>
+<tr><td><b>Insured Name</b> (required)</td><td>2 to 100 characters: letters, spaces and . ' -</td></tr>
+<tr><td><b>Email</b> (required)</td><td>A valid address</td></tr>
+<tr><td><b>PhoneNumber</b> (required)</td><td>10 digits, starting with 6, 7, 8 or 9</td></tr>
+<tr><td><b>City</b></td><td>Letters only. <b>It decides which investigator gets the case.</b></td></tr>
+<tr><td><b>Age</b></td><td>0 to 120</td></tr>
+<tr><td><b>Gender</b></td><td>Letters only. Pre-filled with Male, so check it.</td></tr>
+<tr><td><b>Pincode</b></td><td>Insured person: 6 digits, not starting with 0. Hospital: 4 to 10 digits.</td></tr>
+<tr><td><b>Claim Amount</b></td><td>Digits, up to two decimals</td></tr>
+<tr><td><b>Hospital Reg Date</b></td><td>Not in the future</td></tr>
+</table></div>
+<h3>What the investigator checks</h3>
+<div class="tw"><table>
+<tr><th>Case type</th><th>Questionnaire covers</th></tr>
+<tr><td><b>Raised in Investigate Pro</b></td><td>Five Yes/No questions: hospital address, allergies or reactions, prescribed against used medication, who provided it, past medical history</td></tr>
+<tr><td><b>Health claim</b></td><td>The same five, plus: admitted for the stated period, treatment fits the diagnosis, bills match hospital records</td></tr>
+<tr><td><b>Motor claim</b></td><td>Damage fits the account, vehicle inspected, FIR verified, licence valid, garage history, previous insurer</td></tr>
+<tr><td><b>Life claim</b></td><td>Death verified at source, cause fits records, undisclosed history, nominee, genuine documents, financial motive, identity of the deceased</td></tr>
+</table></div>
+<p><b>Document slots:</b> KYC (identity), Medical, Registration (hospital certificate) and Miscellaneous. Motor claims replace the Medical and Registration slots with vehicle documents; Life claims add slots such as Post-mortem Report. The AI reads files by slot, so use the right one.</p>
+</section>
+
+<section id="decision">
+<h2>The final decision</h2>
+<p>At State Fraud Decision, the State wise FWA Manager records a verdict, a recommended action and findings, and scores the investigation from 1 (poor) to 5 (excellent) on TAT, Success Rate, Amount Saved, Vendor Billing, Case Investigation and Other.</p>
+<div class="card">
+<h3 style="margin-top:0">Try it: which button will work?</h3>
+<div class="row">
+<label>Investigation Verdict<select id="v"><option value="c">Cleared - no fraud</option><option value="s">Suspicious / inconclusive</option><option value="f">Confirmed fraud</option></select></label>
+<label>Recommended Action<select id="a"><option value="pay">Pay the claim</option><option value="part">Partial settlement</option><option value="rep">Repudiate the claim</option><option value="rec">Recover amount paid</option></select></label>
+</div>
+<div id="verdict" aria-live="polite"></div>
+</div>
+<ul>
+<li><b>Approve</b> refuses Repudiate and Recover. It also refuses Confirmed fraud, unless the action is Partial settlement.</li>
+<li><b>Reject</b> refuses Cleared and refuses Pay the claim.</li>
+<li>A <b>Findings Summary</b> is required unless the verdict is Cleared.</li>
+<li>The outcome goes back to the claim the case came from. A Reject at Central Fraud Review is reported as <b>not pursued</b>, not as fraud.</li>
+</ul>
+</section>
+
+<section id="traps">
+<h2>Watch out for these</h2>
+<div class="note"><b>Only an action saves your work.</b> Submit Report saves the questionnaire and documents; Approve saves the ratings. Clicking Next or leaving the page keeps nothing.</div>
+<ul>
+<li>Every action needs a <b>remark</b>, and it is saved in the case history.</li>
+<li><b>Notes/Instruction</b> in the Assign Case pop-up is not saved. Put instructions in the next action's remark.</li>
+<li><b>Dispatch</b> changes who holds the case, not its stage. Only a firm administrator can do it, though every Field Investigator sees the option.</li>
+<li>The Actions menu can appear on cases held by someone else, but the action will fail. Work from <b>My Cases</b>.</li>
+<li><b>Download Excel</b> exports only the page of rows you are viewing.</li>
+<li>Search and filter in the case page's right panel do nothing yet.</li>
+<li>Add Note and Generate Assessment Summary are switched off.</li>
+<li>The downloaded PDF report may show "-" for some details. The case page has the correct data.</li>
+</ul>
+</section>
+
+<section id="messages">
+<h2>Common messages</h2>
+<div class="tw"><table>
+<tr><th>Message</th><th>Likely cause</th><th>What to do</th></tr>
+<tr><td><b>Action Failed</b></td><td>No investigator covers the city, or the case is not with your role</td><td>Check My Cases. For a city gap, ask your administrator to add an investigator.</td></tr>
+<tr><td><b>Upload Failed</b></td><td>Documents did not upload; the page reloads and unsent answers are lost</td><td>Attach the files, answer again and resubmit. Keep your notes until it is sent.</td></tr>
+<tr><td><b>Cannot Complete</b></td><td>Something is missing, such as the verdict</td><td>Fix what the message names.</td></tr>
+<tr><td><b>Please fill all mandatory fields correctly</b></td><td>A request field is empty or invalid</td><td>Fix the fields shown in red.</td></tr>
+<tr><td><b>Only a vendor firm admin with field users can dispatch a case</b></td><td>You are not a firm administrator</td><td>Investigate it yourself or ask your administrator.</td></tr>
+<tr><td><b>Session about to expire</b></td><td>You have been inactive</td><td>Click Stay signed in within the minute.</td></tr>
+<tr><td><b>No records found</b></td><td>Nothing matches the filters</td><td>Use Reset All.</td></tr>
+</table></div>
+</section>
+
+<section id="cards">
+<h2>Flashcards</h2>
+<p>Say the meaning out loud, then select the card to check.</p>
+<div class="card"><button id="flip" aria-live="polite"></button>
+<div class="row" style="align-items:center"><button id="prev">Previous</button><button id="next">Next</button><button id="shuf">Shuffle</button><span class="mute" id="count"></span></div></div>
+</section>
+
+<section id="quiz">
+<h2>Quick quiz</h2>
+<div class="card"><div id="qs"></div><div class="row" style="align-items:center"><b id="score" aria-live="polite"></b><button id="again">Start again</button></div></div>
+</section>
+</main>
+<footer>Source: Mozart.pdf, guide updated 17 Dec 2026, describing the product as of 13 Oct 2026.</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+// Stage: name, role, what happens, example, [action, target index or null]
+const S=[
+["Fraud Case Initiation","Customer","The request is being raised.","Kiran enters the details of a ₹1,85,000 bill from Lotus Grove Hospital, Mumbai.",[["Initiate Case (Submit)",1]]],
+["Central Fraud Review","Central FWA Team","First review of the request.","Meenal thinks the bill is high for a 2-day stay and sends it on.",[["Assign Case",2],["Reject",10]]],
+["State Fraud Review","State wise FWA Manager","The regional manager's review.","Rakesh passes the case to the vendor team.",[["Assign Case",3]]],
+["Vendor Review","Central Vendor Team","Waiting to be sent to an investigator, who is allocated by case city.","Farah assigns it. The city is Mumbai, so Keystone Field Services gets the case.",[["Assign Case",4]]],
+["Field Investigation","Field Investigator","The investigation is under way.","Anil dispatches the case to Sneha, who visits the hospital and submits a report.",[["Submit Report",5],["Dispatch to Field User",null]]],
+["Vendor Report Review","Central Vendor Team","The vendor team checks the first report.","The AI score is Medium. Farah sees that the hospital registration certificate is missing.",[["Reassign Case",6],["Send for verification",8]]],
+["Field Investigation Rework","Field Investigator who wrote the report","The investigator completes what was asked for.","Sneha uploads the certificate and resubmits.",[["Submit Report",7],["Dispatch to Field User",null]]],
+["Vendor Re-Verification","Central Vendor Team","The vendor team checks the resubmitted report.","Farah finds the report complete and forwards it.",[["Reassign Case",6],["Send for verification",8]]],
+["State Fraud Decision","State wise FWA Manager","The rating and the decision.","Rakesh records Cleared and Pay the claim, scores the work and approves.",[["Approve",9],["Reject",10]]],
+["Payment Processing","Nobody (no further actions)","Approved. The claim proceeds to payment, and Download Report is available.","Kiran's case ends here.",[]],
+["Fraud Case Closed","Nobody (no further actions)","Rejected and closed.","Kiran's case would have ended here if fraud had been confirmed.",[]]];
+function show(i){
+  const s=S[i];
+  [...$("stages").querySelectorAll("button")].forEach((b,n)=>b.setAttribute("aria-pressed",n===i));
+  $("stage").innerHTML=`<h3>${s[0]}</h3><p><b>With:</b> ${s[1]}</p><p>${s[2]}</p><p class="mute"><b>Example:</b> ${s[3]}</p>`;
+  s[4].forEach(([n,t])=>{
+    const b=document.createElement(t===null?"p":"button");
+    if(t===null)b.innerHTML=`<b>${n}</b> changes the holder, not the stage.`;
+    else{b.className="go";b.textContent=`${n} → ${S[t][0]}`;b.onclick=()=>{show(t);$("stages").querySelectorAll("button")[t].focus({preventScroll:true})}}
+    $("stage").append(b);
+  });
+}
+S.forEach((s,i)=>{const l=document.createElement("li"),b=document.createElement("button");b.textContent=s[0];b.onclick=()=>show(i);l.append(b);$("stages").append(l)});
+show(0);
+
+function decide(){
+  const v=$("v").value,a=$("a").value;
+  const ap=!(a==="rep"||a==="rec"||(v==="f"&&a!=="part")), rj=!(v==="c"||a==="pay");
+  const t=ok=>ok?'<span class="ok">accepted</span>':'<span class="bad">refused</span>';
+  $("verdict").innerHTML=`<p><b>Approve:</b> ${t(ap)} &nbsp; <b>Reject:</b> ${t(rj)}</p><p>Findings Summary: ${v==="c"?"optional":"required"}.${!ap&&!rj?" This combination cannot go through, so change one of the choices.":""}</p>`;
+}
+$("v").onchange=$("a").onchange=decide;decide();
+
+const F=[["FWA","Fraud, waste and abuse: claims that are false, inflated or unnecessary."],["Dispatch","A firm administrator hands a case to one of the firm's field users. The stage stays the same."],["Rework","Sending a report back to its investigator to complete it."],["Vendor","An outside investigator or investigation firm."],["Territory","The cities an investigator covers, used to allocate cases."],["SLA","The time allowed for a case. Breached means it has run over."],["TAT","Turnaround time: how long something took."],["KPI","Key performance indicator: a number or chart on the dashboard."],["KYC","Know your customer: proof of identity, such as an Aadhaar card."],["Referral / request","A suspicious claim sent for investigation."],["Rating","The state manager's decision, plus 1 to 5 scores of the investigation."],["AI risk score","The AI's 0 to 100 estimate of how likely fraud is. Advice only."],["Mask / Unmask","Hide or show personal data on screen."],["Stage and status","Stage is where the case is in its journey. Status is whether it is waiting, in hand or finished."]];
+let f=0,back=false;
+function card(){$("flip").textContent=F[f][back?1:0];$("count").textContent=`Card ${f+1} of ${F.length}`}
+$("flip").onclick=()=>{back=!back;card()};
+$("next").onclick=()=>{f=(f+1)%F.length;back=false;card()};
+$("prev").onclick=()=>{f=(f+F.length-1)%F.length;back=false;card()};
+$("shuf").onclick=()=>{for(let i=F.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[F[i],F[j]]=[F[j],F[i]]}f=0;back=false;card()};
+card();
+
+// Question, options, correct index, explanation
+const Q=[
+["What decides which investigator receives a case?",["The claim amount","The case city","The AI risk score"],1,"Cases are allocated to an investigator covering the case city."],
+["A case scores 69. Which band is it in?",["Medium","High","Low"],0,"Medium is 30 to 69. High starts at 70."],
+["What happens to the stage when Anil dispatches a case to Sneha?",["It moves to Vendor Review","It moves to Rework","It stays the same"],2,"Dispatch only changes who holds the case."],
+["An investigator fills the questionnaire and clicks Next. What is saved?",["Nothing","The questionnaire only","Everything"],0,"Only an action saves work. Here, that is Submit Report."],
+["Who can reject a case at its very first review?",["Central Vendor Team","State wise FWA Manager","Central FWA Team"],2,"The Central FWA Team can Assign Case or Reject at Central Fraud Review."],
+["The verdict is Confirmed fraud. When can the case still be approved?",["Never","When the action is Partial settlement","When the action is Pay the claim"],1,"Partial settlement is the only exception."],
+["Where does a resubmitted report go after rework?",["Vendor Re-Verification","Vendor Report Review","State Fraud Decision"],0,"Vendor Report Review is for the first report only."],
+["Moving a case to Field Investigation shows Action Failed. What is the most common reason?",["The AI score is missing","No investigator covers the city","The claim amount is too high"],1,"Ask your administrator to add or renew an investigator for that city."]];
+function quiz(){
+  let done=0,right=0;$("qs").innerHTML="";
+  const tally=()=>$("score").textContent=`${right} correct, ${done} of ${Q.length} answered`;
+  Q.forEach(([q,o,c,e],n)=>{
+    const s=document.createElement("fieldset");s.innerHTML=`<legend>${n+1}. ${q}</legend><div class="opts"></div><p aria-live="polite"></p>`;
+    const box=s.querySelector(".opts");
+    o.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{
+      if(s.dataset.done)return;s.dataset.done=1;done++;if(i===c)right++;else b.className="wrong";
+      box.children[c].className="right";s.querySelector("p").textContent=(i===c?"Correct. ":"Not quite. ")+e;tally()};box.append(b)});
+    $("qs").append(s)});
+  tally();
+}
+$("again").onclick=quiz;quiz();
+</script>
+</body>
+</html>
